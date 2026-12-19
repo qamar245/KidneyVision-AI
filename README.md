@@ -1,11 +1,8 @@
-
 # KidneyVision AI
 
 ## Proje Hakkında
 
-Bu projede böbrek BT görüntülerinin dört farklı sınıfa ayrılması
-ve CNN ile MobileNetV2 modellerinin performanslarının
-karşılaştırılması amaçlanmaktadır.
+Bu projede böbrek BT görüntülerinin dört farklı sınıfa ayrılması ve CNN ile MobileNetV2 modellerinin performanslarının karşılaştırılması amaçlanmaktadır.
 
 ## Veri Seti
 
@@ -18,8 +15,7 @@ Sınıflar:
 - Stone
 - Tumor
 
-Tekrarlanan 517 görüntü çıkarıldıktan sonra toplam 11929
-görüntü kullanılmıştır.
+Orijinal veri setinde 12446 görüntü bulunmaktadır. Tekrarlanan 517 görüntü çıkarıldıktan sonra toplam 11929 görüntü kullanılmıştır.
 
 | Veri Bölümü | Görüntü Sayısı |
 |---|---:|
@@ -28,13 +24,11 @@ görüntü kullanılmıştır.
 | Test | 1806 |
 | Toplam | 11929 |
 
-Benzer görüntülerin farklı veri bölümlerine dağılmasını azaltmak
-için perceptual hash tabanlı gruplama uygulanmıştır.
+Benzer görüntülerin farklı veri bölümlerine dağılmasını azaltmak için perceptual hash tabanlı gruplama uygulanmıştır.
 
-Hasta kimlikleri bulunmadığından hasta bazlı veri ayrımı
-garanti edilememektedir.
+Veri bölümleri arasında ortak grup bulunmamaktadır. Ancak hasta kimlikleri bulunmadığından hasta bazlı veri ayrımı garanti edilememektedir.
 
-Veri bölümleri data/splits.csv dosyasında saklanmaktadır.
+Veri bölümleri `data/splits.csv` dosyasında saklanmaktadır.
 
 ## Modeller
 
@@ -62,8 +56,7 @@ Grid Search yöntemiyle dört farklı yapılandırma denenmiştir.
 | 0.0001 | 0.0 | 0.482625 |
 | 0.0001 | 0.3 | 0.481334 |
 
-En yüksek doğrulama Macro-F1 değerine göre 0.001 öğrenme
-oranı ve 0.3 dropout seçilmiştir.
+En yüksek doğrulama Macro-F1 değerine göre 0.001 öğrenme oranı ve 0.3 dropout seçilmiştir.
 
 ## CNN Eğitim Ayarları
 
@@ -77,36 +70,66 @@ oranı ve 0.3 dropout seçilmiştir.
 - Seeds: 0, 1, 2
 - Loss: Weighted Cross-Entropy
 
+## MobileNetV2 Eğitim Senaryoları
+
+- B1: Özellik çıkarıcı katmanlar dondurulmuştur.
+- B2: Son dört özellik çıkarıcı blok eğitime açılmıştır.
+- B3: Tüm model parametreleri eğitime açılmıştır.
+
+Her senaryo üç farklı seed ile değerlendirilmiştir.
+
+## Nihai Test Sonuçları
+
+| Model | Accuracy (%) | Macro-F1 (%) |
+|---|---:|---:|
+| Majority | 41.53 | 14.67 |
+| Logistic Regression | 80.95 | 78.87 |
+| CNN | 82.93 | 79.50 |
+| B1 | 72.81 | 70.81 |
+| B2 | 91.09 | 89.23 |
+| B3 | 94.59 | 93.41 |
+
+Sonuçlar yerel geliştirme ortamında gerçekleştirilen deneylere aittir.
+
+Derin öğrenme modelleri için üç farklı seed üzerinden ortalama ve standart sapma hesaplanmıştır.
+
+Doğrulama Macro-F1 sonucuna göre B2 en başarılı MobileNetV2 senaryosudur. B3 ise test setinde en yüksek performansı göstermiştir.
+
 ## Proje Yapısı
 
-- data/: Veri hazırlama ve veri bölümleri
+- data/: Veri bölümleri
 - notebooks/: Model geliştirme ve eğitim
 - models/: Model ağırlıkları
 - results/: Sonuçlar ve grafikler
 - reports/: Proje raporu
 - requirements.txt: Python kütüphaneleri
+- environment.txt: Geliştirme ortamı bilgileri
+
+Ham veri seti ve model ağırlıkları GitHub deposuna dahil edilmemiştir.
 
 ## Kurulum
 
-Python ortamında gerekli kütüphaneler:
+Gerekli Python kütüphanelerinin kurulumu:
 
-```bash
-pip install -r requirements.txt
-```
+    pip install -r requirements.txt
 
 ## Google Colab
 
-1. GPU çalışma ortamını etkinleştirin.
-2. Projeyi /content/KidneyVision-AI dizinine yerleştirin.
-3. Kaggle veri setini indirin.
-4. Veri setini data/raw dizinine yerleştirin.
-5. Model ve sonuç klasörlerini oluşturun.
-6. Model_A_CNN.ipynb dosyasını çalıştırın.
-7. Model_B_MobileNetV2.ipynb dosyasını çalıştırın.
+Her iki notebook Google Colab üzerinde Tesla T4 GPU kullanılarak kontrol edilmiştir.
 
-Colab uyumluluk testleri henüz tamamlanmamıştır.
+1. Google Colab üzerinde T4 GPU çalışma ortamını etkinleştirin.
+2. KidneyVision-Colab.zip arşivini Google Drive ana dizinine yerleştirin.
+3. Google Drive bağlantısı ve arşiv çıkarma hücresini çalıştırın.
+4. Model_A_CNN.ipynb notebook dosyasını çalıştırın.
+5. Model_B_MobileNetV2.ipynb notebook dosyasını çalıştırın.
 
-## Değerlendirme
+Arşiv dosyası veri setini, kayıtlı model ağırlıklarını ve deney sonuçlarını içermektedir.
+
+Colab üzerinde kayıtlı model ağırlıkları kullanılarak değerlendirme yapılmıştır. Derin öğrenme modelleri yeniden eğitilmemiştir.
+
+Farklı yazılım ve donanım ortamları nedeniyle sonuçlarda küçük sayısal farklılıklar oluşabilmektedir.
+
+## Değerlendirme Ölçütleri
 
 - Accuracy
 - Macro-F1
@@ -116,11 +139,7 @@ Colab uyumluluk testleri henüz tamamlanmamıştır.
 - Eğitim süresi
 - Eğitilebilir parametre sayısı
 
-Derin öğrenme modellerinin sonuçları üç farklı seed
-üzerinden ortalama ve standart sapma ile raporlanacaktır.
-
-Model seçimi doğrulama verileri üzerinden yapılacaktır.
-Test verileri nihai değerlendirme için kullanılacaktır.
+Model seçimi doğrulama verileri üzerinden gerçekleştirilmiştir. Test verileri nihai değerlendirme için kullanılmıştır.
 
 ## Geliştirme Ortamı
 
@@ -130,6 +149,17 @@ Test verileri nihai değerlendirme için kullanılacaktır.
 - PyTorch 2.7.1
 - NVIDIA GeForce RTX 4050 Laptop GPU
 
+## Google Colab Ortamı
+
+- Python 3.13
+- NVIDIA Tesla T4 GPU
+- CUDA
+
 ## Proje Durumu
 
-Model eğitimi ve nihai değerlendirme çalışmaları devam etmektedir.
+- Veri hazırlama: Tamamlandı
+- CNN eğitimi: Tamamlandı
+- MobileNetV2 eğitimi: Tamamlandı
+- Test ve hata analizi: Tamamlandı
+- Model karşılaştırmaları: Tamamlandı
+- Google Colab uyumluluk kontrolü: Tamamlandı
