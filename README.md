@@ -115,13 +115,17 @@ Gerekli Python kütüphanelerinin kurulumu:
 
 ## Google Colab
 
+- [Model A - CNN](https://colab.research.google.com/drive/1mOzD5-klZUrevdj1bVVxJ_DUVj_8Mrxr)
+- [Model B - MobileNetV2](https://colab.research.google.com/drive/1r3SXLiGkC17wKPl87_H8qOPQOKzrGwzT)
+- [Veri Seti ve Model Ağırlıkları](https://drive.google.com/file/d/1UCCTOtsUfvRA0Vcqqd8-TtOkdk9EawBm/view?usp=sharing)
+
 Her iki notebook Google Colab üzerinde Tesla T4 GPU kullanılarak kontrol edilmiştir.
 
 1. Google Colab üzerinde T4 GPU çalışma ortamını etkinleştirin.
-2. KidneyVision-Colab.zip arşivini Google Drive ana dizinine yerleştirin.
+2. KidneyVision-Colab.zip arşivini indirin ve kendi Google Drive hesabınızın MyDrive ana dizinine aynı dosya adıyla yükleyin.
 3. Google Drive bağlantısı ve arşiv çıkarma hücresini çalıştırın.
-4. Model_A_CNN.ipynb notebook dosyasını çalıştırın.
-5. Model_B_MobileNetV2.ipynb notebook dosyasını çalıştırın.
+4. Yukarıdaki bağlantıdan Model A notebook dosyasını çalıştırın.
+5. Yukarıdaki bağlantıdan Model B notebook dosyasını çalıştırın.
 
 Arşiv dosyası veri setini, kayıtlı model ağırlıklarını ve deney sonuçlarını içermektedir.
 
@@ -150,8 +154,7 @@ Model seçimi doğrulama verileri üzerinden gerçekleştirilmiştir. Test veril
 - NVIDIA GeForce RTX 4050 Laptop GPU
 
 ## Google Colab Ortamı
-- [Model A - CNN (Google Colab)](https://colab.research.google.com/drive/1mOzD5-klZUrevdj1bVVxJ_DUVj_8Mrxr)
-- [Model B - MobileNetV2 (Google Colab)](https://colab.research.google.com/drive/1r3SXLiGkC17wKPl87_H8qOPQOKzrGwzT)
+
 - Python 3.13
 - NVIDIA Tesla T4 GPU
 - CUDA
