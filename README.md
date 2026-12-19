@@ -150,7 +150,8 @@ Model seçimi doğrulama verileri üzerinden gerçekleştirilmiştir. Test veril
 - NVIDIA GeForce RTX 4050 Laptop GPU
 
 ## Google Colab Ortamı
-
+- [Model A - CNN (Google Colab)](https://colab.research.google.com/drive/1mOzD5-klZUrevdj1bVVxJ_DUVj_8Mrxr)
+- [Model B - MobileNetV2 (Google Colab)](https://colab.research.google.com/drive/1r3SXLiGkC17wKPl87_H8qOPQOKzrGwzT)
 - Python 3.13
 - NVIDIA Tesla T4 GPU
 - CUDA
