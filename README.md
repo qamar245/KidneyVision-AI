@@ -160,9 +160,10 @@ CNN eğitim süresi yalnızca seed 2 için kaydedilmiştir. MobileNetV2 süreler
 
 - `data/`: Veri bölümleri
 - `notebooks/`: Model geliştirme ve eğitim
+- `notebooks/colab/`: Google Colab uyumlu nihai notebook ve Python dosyaları
 - `models/`: Model ağırlıkları
 - `results/`: Sonuçlar ve grafikler
-- `reports/`: Proje raporu
+- `reports/`: Nihai proje raporu (PDF) ve sunum dosyası (PPTX)
 - `requirements.txt`: Python kütüphaneleri
 - `environment.txt`: Geliştirme ortamı bilgileri
 
