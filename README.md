@@ -1,4 +1,3 @@
-
 # KidneyVision AI
 
 ## Proje Hakkında
@@ -39,6 +38,18 @@ Veri bölümleri `data/splits.csv` dosyasında saklanmaktadır.
 - Model B1: MobileNetV2 Frozen Backbone
 - Model B2: MobileNetV2 Partial Fine-Tuning
 - Model B3: MobileNetV2 Full Fine-Tuning
+
+## Temel Modeller
+
+Majority Classifier, eğitim kümesindeki en sık görülen sınıfı tahmin etmektedir.
+
+Logistic Regression için görüntüler gri tonlamaya dönüştürülmüş ve 32 × 32 piksel boyutuna ölçeklendirilmiştir. Piksel değerleri 255'e bölünerek normalize edilmiştir.
+
+- Class Weight: Balanced
+- Max Iterations: 1000
+- Seeds: 0, 1, 2
+
+Her iki temel model üç farklı seed ile değerlendirilmiştir.
 
 ## CNN Hiperparametre Araması
 
@@ -91,8 +102,8 @@ Her senaryo üç farklı seed ile değerlendirilmiştir. B2 ve B3 eğitimleri, h
 
 | Model | Accuracy (%) | Macro-F1 (%) |
 |---|---:|---:|
-| Majority | 42.16 | 14.83 |
-| Logistic Regression | 87.97 | 84.41 |
+| Majority | 42.16 ± 0.00 | 14.83 ± 0.00 |
+| Logistic Regression | 87.97 ± 0.00 | 84.41 ± 0.00 |
 | CNN | 88.53 ± 0.98 | 86.23 ± 0.88 |
 | B1 | 77.50 ± 0.18 | 71.23 ± 0.82 |
 | B2 | **96.91 ± 0.30** | **96.28 ± 0.48** |
@@ -104,8 +115,8 @@ Doğrulama Macro-F1 sonucuna göre B2, ana karşılaştırma modeli olarak seçi
 
 | Model | Accuracy (%) | Macro-F1 (%) |
 |---|---:|---:|
-| Majority | 41.53 | 14.67 |
-| Logistic Regression | 80.95 | 78.87 |
+| Majority | 41.53 ± 0.00 | 14.67 ± 0.00 |
+| Logistic Regression | 80.95 ± 0.00 | 78.87 ± 0.00 |
 | CNN | 82.93 ± 5.17 | 79.50 ± 5.06 |
 | B1 | 72.81 ± 0.53 | 70.81 ± 0.53 |
 | B2 | 91.09 ± 0.69 | 89.23 ± 1.01 |
@@ -113,7 +124,9 @@ Doğrulama Macro-F1 sonucuna göre B2, ana karşılaştırma modeli olarak seçi
 
 Sonuçlar yerel geliştirme ortamında gerçekleştirilen deneylere aittir.
 
-Derin öğrenme modelleri için üç farklı seed üzerinden ortalama ve standart sapma hesaplanmıştır.
+Tüm nihai modeller 0, 1 ve 2 numaralı seed değerleriyle değerlendirilmiştir. Sonuçlar ortalama ± standart sapma olarak raporlanmıştır.
+
+Majority Classifier ve Logistic Regression modelleri kullanılan deterministik yapılandırmalar nedeniyle üç farklı seed ile aynı sonuçları vermiştir. Bu nedenle standart sapmaları 0.00'dır.
 
 B2, CNN modeline göre 9.73 yüzde puan daha yüksek Macro-F1 elde etmiştir. B3 test setinde en yüksek performansı göstermiştir. Ancak model seçimi doğrulama sonuçlarına göre yapıldığından ana karşılaştırmada B2 kullanılmıştır.
 
@@ -153,7 +166,7 @@ CNN eğitim süresi yalnızca seed 2 için kaydedilmiştir. MobileNetV2 süreler
 - `requirements.txt`: Python kütüphaneleri
 - `environment.txt`: Geliştirme ortamı bilgileri
 
-Ham veri seti ve model ağırlıkları GitHub deposuna dahil edilmemiştir.
+Ham veri seti ve model ağırlıkları henüz GitHub deposuna dahil edilmemiştir. Veri seti ve kayıtlı model ağırlıkları Google Drive arşivi üzerinden erişilebilir.
 
 ## Kurulum
 
@@ -167,7 +180,7 @@ Gerekli Python kütüphanelerinin kurulumu:
 - [Model B - MobileNetV2](https://colab.research.google.com/drive/1r3SXLiGkC17wKPl87_H8qOPQOKzrGwzT)
 - [Veri Seti ve Model Ağırlıkları](https://drive.google.com/file/d/1UCCTOtsUfvRA0Vcqqd8-TtOkdk9EawBm/view?usp=sharing)
 
-Her iki notebook Google Colab üzerinde Tesla T4 GPU kullanılarak kontrol edilmiştir.
+Her iki notebook'un önceki sürümü Google Colab üzerinde Tesla T4 GPU kullanılarak kontrol edilmiştir.
 
 1. Üniversite hesabınızla Google Colab ve Google Drive'a giriş yapın.
 2. Google Colab üzerinde T4 GPU çalışma ortamını etkinleştirin.
@@ -178,7 +191,7 @@ Her iki notebook Google Colab üzerinde Tesla T4 GPU kullanılarak kontrol edilm
 
 Arşiv dosyası veri setini, kayıtlı model ağırlıklarını ve deney sonuçlarını içermektedir.
 
-Colab üzerinde modeller yeniden eğitilmeden kayıtlı ağırlıklarla değerlendirilmiştir. Farklı yazılım ve donanım ortamları nedeniyle küçük sayısal farklılıklar oluşabilmektedir.
+Colab üzerinde derin öğrenme modelleri yeniden eğitilmeden kayıtlı ağırlıklarla değerlendirilmiştir. Farklı yazılım ve donanım ortamları nedeniyle küçük sayısal farklılıklar oluşabilmektedir.
 
 ## Değerlendirme Ölçütleri
 
@@ -209,17 +222,18 @@ Model seçimi doğrulama verileri üzerinden gerçekleştirilmiştir. Test veril
 
 ## Proje Ekibi
 
-- Kamar Aljabouli
-- Hebatullah Alsaleh
+- Kamar Aljabouli – 23040301016
+- Hebatullah Alsaleh – 23040301126
 
 Grup adı: KidneyScan
 
 ## Proje Durumu
 
 - Veri hazırlama: Tamamlandı
+- Temel modellerin üç seed ile değerlendirilmesi: Tamamlandı
 - CNN eğitimi: Tamamlandı
 - MobileNetV2 eğitimi: Tamamlandı
 - Test ve hata analizi: Tamamlandı
 - Ek test değerlendirmesi: Tamamlandı
 - Model karşılaştırmaları: Tamamlandı
-- Google Colab uyumluluk kontrolü: Tamamlandı
+- Google Colab uyumluluk kontrolü: Önceki sürümde tamamlandı, güncel temel model değerlendirmesi için tekrar kontrol edilecek.
