@@ -1749,61 +1749,75 @@ class_report.to_csv(
 class_report.round(4)
 
 
-# ## 21. Baseline Test Değerlendirmesi
+ # ## 21. Baseline Test Değerlendirmesi
 
 # In[40]:
-
-
-X_test_dummy = np.zeros((len(test_df), 1))
+RESULTS_DIR = PROJECT_DIR / "results"
 
 X_test = extract_features(test_df)
 y_test = test_df["target"].to_numpy()
 
-majority_test_pred = majority_model.predict(X_test_dummy)
-lr_test_pred = lr_model.predict(X_test)
+baseline_records = []
 
-baseline_test_results = pd.DataFrame({
-    "model": ["Majority", "Logistic Regression"],
-    "test_accuracy": [
-        accuracy_score(y_test, majority_test_pred),
-        accuracy_score(y_test, lr_test_pred)
-    ],
-    "test_f1": [
-        f1_score(y_test, majority_test_pred, average="macro"),
-        f1_score(y_test, lr_test_pred, average="macro")
-    ]
-})
+for seed in [0, 1, 2]:
 
-baseline_test_results.to_csv(
-    PROJECT_DIR / "results" / "baseline_test_results.csv",
+    models = {
+        "Majority": DummyClassifier(
+            strategy="most_frequent",
+            random_state=seed
+        ),
+        "Logistic Regression": LogisticRegression(
+            max_iter=1000,
+            class_weight="balanced",
+            random_state=seed
+        )
+    }
+
+    for name, model in models.items():
+
+        model.fit(X_train, y_train)
+
+        val_pred = model.predict(X_val)
+        test_pred = model.predict(X_test)
+
+        baseline_records.append({
+            "model": name,
+            "seed": seed,
+            "val_accuracy": accuracy_score(y_val, val_pred),
+            "val_f1": f1_score(y_val, val_pred, average="macro"),
+            "test_accuracy": accuracy_score(y_test, test_pred),
+            "test_f1": f1_score(y_test, test_pred, average="macro")
+        })
+
+        print(name, "| Seed:", seed, "| Tamamlandı")
+
+baseline_results = pd.DataFrame(baseline_records)
+
+baseline_results.round(4)
+
+# %%
+baseline_results.to_csv(
+    RESULTS_DIR / "baseline_results.csv",
     index=False
 )
 
-baseline_test_results
+baseline_test_results = baseline_results[
+    ["model", "seed", "test_accuracy", "test_f1"]
+]
 
-
-# In[49]:
-
-
-baseline_results = pd.read_csv(
-    PROJECT_DIR / "results" / "baseline_test_results.csv"
+baseline_test_results.to_csv(
+    RESULTS_DIR / "baseline_test_results.csv",
+    index=False
 )
 
-baseline_results["val_accuracy"] = baseline_results["model"].map({
-    "Majority": majority_accuracy,
-    "Logistic Regression": lr_accuracy
-})
+baseline_summary = baseline_results.groupby("model")[
+    ["val_accuracy", "val_f1", "test_accuracy", "test_f1"]
+].agg(["mean", "std"])
 
-baseline_results["val_f1"] = baseline_results["model"].map({
-    "Majority": majority_f1,
-    "Logistic Regression": lr_f1
-})
+print("Sonuç klasörü:", RESULTS_DIR)
 
-baseline_path = PROJECT_DIR / "results" / "baseline_results.csv"
+baseline_summary.round(4)
 
-baseline_results.to_csv(baseline_path, index=False)
-
-baseline_results
 
 
 # ## 22. Ek Test Değerlendirmesi
